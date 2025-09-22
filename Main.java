@@ -178,6 +178,7 @@ public class Main {
         }
         reserva.calcularCosto();
         System.out.println("Reserva creada exitosamente!");
+        procesarPagoInmediato(reserva);
     }
 
     private static void mostrarPaquetes() {
@@ -223,6 +224,11 @@ public class Main {
             System.out.println("Reserva no encontrada.");
             return;
         }
+        procesarPagoInmediato(reservaSeleccionada);
+    }
+
+    private static void procesarPagoInmediato(Reserva reserva) {
+        System.out.println("Procesando pago para la reserva ID: " + reserva.getIdReserva() + " - Total: $" + reserva.getCostoTotal());
         System.out.println("Métodos de pago:");
         System.out.println("1. Tarjeta de Crédito");
         System.out.println("2. Transferencia Bancaria");
